@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Hide native cursor on desktop only — custom cursor takes over.
+   Inputs/textareas keep their native text caret for usability. */
+@media (pointer: fine) {
+  html,
+  body,
+  div,
+  button,
+  a,
+  span,
+  section,
+  nav,
+  header,
+  footer,
+  article,
+  main,
+  h1, h2, h3, h4, p, li, ul {
+    cursor: none !important;
+  }
+  /* Keep text cursor visible inside inputs */
+  input,
+  textarea {
+    cursor: text !important;
+  }
+}
+
+/* Native cursor on touch devices */
+@media (pointer: coarse) {
+  * {
+    cursor: auto;
+  }
+}
+
+/* Hide scrollbar on body but keep functionality */
+body::-webkit-scrollbar {
+  width: 8px;
+}
+body::-webkit-scrollbar-track {
+  background: transparent;
+}
+body::-webkit-scrollbar-thumb {
+  background: rgba(120, 110, 95, 0.3);
+  border-radius: 4px;
+}
+body::-webkit-scrollbar-thumb:hover {
+  background: rgba(120, 110, 95, 0.5);
+}
+
+/* Prevent flash on theme toggle */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
